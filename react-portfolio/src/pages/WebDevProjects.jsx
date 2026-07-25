@@ -8,6 +8,17 @@ function WebDevProjects() {
       <h1>Web Development Projects</h1>
 
       <div className="project-grid">
+        {/* Gojo Tickets */}
+        <div className="project-card">
+          <h3>Gojo Tickets</h3>
+          <p>
+            A free and simplistic alternative to popular ticketing systems such as Zendesk or JIRA.
+          </p>
+          <a href="https://gojotickets.com" target="_blank" rel="noopener noreferrer" className="project-btn">
+            Visit Site
+          </a>
+        </div>
+
         {/* DevOps Resume Site */}
         <div className="project-card">
           <h3>DevOps Resume Site</h3>
