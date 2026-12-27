@@ -127,6 +127,20 @@ export const projects = [
     embed: 'calculator',
   },
   {
+    key: 'GAME-7',
+    slug: 'fowl-play',
+    title: 'Fowl Play',
+    area: 'game',
+    column: 'games',
+    kind: 'Browser game',
+    tech: ['Godot', 'itch.io'],
+    thumb: '/thumbs/fowl-play.jpg',
+    description: [
+      'I created this game in a couple of days to learn how Godot works. It is based on old Flash games from the 2010s.',
+    ],
+    links: [{ label: 'Play on itch.io', href: 'https://jonjoebaggins.itch.io/fowl-play' }],
+  },
+  {
     key: 'GAME-1',
     slug: 'ecto-blob',
     title: 'Ecto Blob',
