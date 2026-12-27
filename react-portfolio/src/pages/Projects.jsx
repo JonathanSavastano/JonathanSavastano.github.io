@@ -42,7 +42,7 @@ function ProjectDetail({ project }) {
           Your browser does not support this video tag.
         </video>
       )}
-      {showThumb && <img src={thumb} alt={`Screenshot of ${project.title}`} className="media" />}
+      {showThumb && <img src={thumb} alt={project.thumbAlt ?? `Screenshot of ${project.title}`} className="media" />}
       {images.length > 0 && (
         <div className="gallery">
           {images.map((img) => (

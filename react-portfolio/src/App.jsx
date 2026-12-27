@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
@@ -52,7 +52,10 @@ function Shell() {
       <main id="main" className="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
+          {/* This project moved; keep old links working */}
+          <Route path="/web-projects/devops-resume" element={<Navigate to="/devops-projects/devops-resume" replace />} />
           <Route path="/web-projects/:slug?" element={<Projects area="web" />} />
+          <Route path="/devops-projects/:slug?" element={<Projects area="devops" />} />
           <Route path="/game-projects/:slug?" element={<Projects area="game" />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />

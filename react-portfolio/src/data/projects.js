@@ -1,8 +1,8 @@
 // Every project on the site lives here. Add an entry and it shows up on the
 // home board, in its project list, and in search.
 //
-// area:   'web' | 'game'  -> which project list it belongs to
-// column: 'sites' | 'games' | 'tools' -> which home board column it sits in
+// area:   'web' | 'devops' | 'game' -> which project list it belongs to
+// column: 'sites' | 'games' | 'devops' | 'tools' -> which home board column it sits in
 export const projects = [
   {
     key: 'WEB-1',
@@ -20,23 +20,6 @@ export const projects = [
   },
   {
     key: 'WEB-2',
-    slug: 'devops-resume',
-    title: 'DevOps Resume Site',
-    area: 'web',
-    column: 'sites',
-    kind: 'Static site',
-    tech: ['Terraform', 'AWS S3', 'CloudFront', 'GitHub Actions'],
-    thumb: '/thumbs/devops-resume.jpg',
-    description: [
-      "A static resume site hosted on AWS S3 and CloudFront, provisioned entirely with Terraform and deployed automatically via GitHub Actions on every push to main. The site itself is intentionally simple. It's a showcase of infrastructure-as-code and CI/CD pipeline skills rather than front-end design.",
-    ],
-    links: [
-      { label: 'Visit site', href: 'https://d2sl51vyca4dry.cloudfront.net/' },
-      { label: 'View code', href: 'https://github.com/JonathanSavastano/devops-resume' },
-    ],
-  },
-  {
-    key: 'WEB-3',
     slug: 'slc-simple-sites',
     title: 'SLC Simple Sites',
     area: 'web',
@@ -48,7 +31,7 @@ export const projects = [
     links: [{ label: 'Visit site', href: 'https://slcsimplesites.com' }],
   },
   {
-    key: 'WEB-4',
+    key: 'WEB-3',
     slug: 'e-commerce',
     title: 'E-Commerce Website',
     area: 'web',
@@ -60,7 +43,7 @@ export const projects = [
     video: '/ECommerce.mp4',
   },
   {
-    key: 'WEB-5',
+    key: 'WEB-4',
     slug: 'todo',
     title: 'To Do List App',
     area: 'web',
@@ -74,7 +57,7 @@ export const projects = [
     video: '/Todo.mp4',
   },
   {
-    key: 'WEB-6',
+    key: 'WEB-5',
     slug: 'town',
     title: 'TOWN Restaurant',
     area: 'web',
@@ -88,7 +71,7 @@ export const projects = [
     video: '/Town.mp4',
   },
   {
-    key: 'WEB-7',
+    key: 'WEB-6',
     slug: 'words-per-minute',
     title: 'Words Per Minute Counter',
     area: 'web',
@@ -102,7 +85,7 @@ export const projects = [
     links: [{ label: 'Launch WPM', href: '/wpm.html' }],
   },
   {
-    key: 'WEB-8',
+    key: 'WEB-7',
     slug: 'weather',
     title: 'Weather Application',
     area: 'web',
@@ -116,7 +99,7 @@ export const projects = [
     links: [{ label: 'Launch weather app', href: '/weather.html' }],
   },
   {
-    key: 'WEB-9',
+    key: 'WEB-8',
     slug: 'calculator',
     title: 'Calculator',
     area: 'web',
@@ -125,6 +108,38 @@ export const projects = [
     tech: ['React'],
     description: ['A small calculator that runs right here on the page.'],
     embed: 'calculator',
+  },
+  {
+    key: 'OPS-2',
+    slug: 'homelab',
+    title: 'Kubernetes HomeLab',
+    area: 'devops',
+    column: 'devops',
+    kind: 'Homelab',
+    tech: ['Kubernetes (k3s)', 'Terraform', 'Docker', 'cert-manager', 'Traefik', 'nginx'],
+    thumb: '/thumbs/homelab.jpg',
+    thumbAlt: 'Diagram of the homelab: a browser reaches the nginx pods through Traefik, an Ingress and a Service',
+    description: [
+      'A small Kubernetes lab running a single-node k3s cluster inside Docker. Terraform deploys the workload: two nginx pods behind a Service and an Ingress. cert-manager runs a private certificate authority and issues a wildcard certificate, so the site is served over HTTPS at a real hostname on my home network. The page it hosts is the documentation for the project, so the cluster serves its own docs.',
+    ],
+    links: [{ label: 'View code', href: 'https://github.com/JonathanSavastano/HomeLab-Terraform' }],
+  },
+  {
+    key: 'OPS-1',
+    slug: 'devops-resume',
+    title: 'DevOps Resume Site',
+    area: 'devops',
+    column: 'devops',
+    kind: 'Static site',
+    tech: ['Terraform', 'AWS S3', 'CloudFront', 'GitHub Actions'],
+    thumb: '/thumbs/devops-resume.jpg',
+    description: [
+      "A static resume site hosted on AWS S3 and CloudFront, provisioned entirely with Terraform and deployed automatically via GitHub Actions on every push to main. The site itself is intentionally simple. It's a showcase of infrastructure-as-code and CI/CD pipeline skills rather than front-end design.",
+    ],
+    links: [
+      { label: 'Visit site', href: 'https://d2sl51vyca4dry.cloudfront.net/' },
+      { label: 'View code', href: 'https://github.com/JonathanSavastano/devops-resume' },
+    ],
   },
   {
     key: 'GAME-7',
@@ -247,6 +262,7 @@ export const projects = [
 
 export const areas = {
   web: { title: 'Web development', path: '/web-projects' },
+  devops: { title: 'DevOps', path: '/devops-projects' },
   game: { title: 'Game development', path: '/game-projects' },
 };
 

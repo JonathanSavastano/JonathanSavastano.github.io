@@ -33,6 +33,11 @@
   align-items: start;
 }
 
+.board-stack {
+  display: grid;
+  gap: 14px;
+}
+
 .board-column {
   container-type: inline-size;
   padding: 12px;
@@ -114,7 +119,7 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .board-column:last-child {
+  .board-stack:last-child {
     grid-column: 1 / -1;
   }
 }

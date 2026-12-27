@@ -3,6 +3,7 @@ import { projects, projectPath, contact } from './projects';
 const pages = [
   { title: 'Home', to: '/', meta: 'Page', icon: 'home', text: 'profile about board clock' },
   { title: 'Web development', to: '/web-projects', meta: 'Page', icon: 'web', text: 'projects websites tools' },
+  { title: 'DevOps', to: '/devops-projects', meta: 'Page', icon: 'devops', text: 'projects infrastructure cloud kubernetes terraform ci/cd' },
   { title: 'Game development', to: '/game-projects', meta: 'Page', icon: 'game', text: 'projects games 3d art' },
   { title: 'Contact', to: '/contact', meta: 'Page', icon: 'mail', text: `email phone hire ${contact.email} ${contact.phone}` },
   { title: 'GitHub', href: contact.github, meta: 'External link', icon: 'external', text: 'code repositories source' },

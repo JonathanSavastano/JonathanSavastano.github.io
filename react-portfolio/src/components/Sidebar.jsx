@@ -29,6 +29,7 @@ function Sidebar({ onNavigate }) {
       <h2>Projects</h2>
       <ul>
         {item(areas.web.path, 'web', areas.web.title, inArea('web'), count('web'))}
+        {item(areas.devops.path, 'devops', areas.devops.title, inArea('devops'), count('devops'))}
         {item(areas.game.path, 'game', areas.game.title, inArea('game'), count('game'))}
       </ul>
       <h2>Tools</h2>

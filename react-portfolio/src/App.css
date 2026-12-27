@@ -322,6 +322,10 @@ h1 {
   background: var(--web);
 }
 
+.type-badge.devops {
+  background: var(--devops);
+}
+
 .type-badge.game {
   background: var(--game);
 }
