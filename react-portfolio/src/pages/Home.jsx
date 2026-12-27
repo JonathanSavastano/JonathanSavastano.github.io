@@ -1,60 +1,58 @@
-import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import Clock from '../components/Clock';
+import IssueKey from '../components/IssueKey';
+import { projects, projectPath } from '../data/projects';
+import useTitle from '../useTitle';
 import './Home.css';
 
+const columns = [
+  { id: 'sites', title: 'Websites and apps' },
+  { id: 'games', title: 'Games and 3D' },
+  { id: 'tools', title: 'Tools to try' },
+];
+
 function Home() {
-  const [time, setTime] = useState(new Date());
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTime(new Date());
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  const formatTime = (date) => {
-    let hours = date.getHours();
-    let minutes = date.getMinutes();
-    let seconds = date.getSeconds();
-    const ampm = hours >= 12 ? 'PM' : 'AM';
-
-    hours = hours % 12 || 12;
-    hours = hours < 10 ? '0' + hours : hours;
-    minutes = minutes < 10 ? '0' + minutes : minutes;
-    seconds = seconds < 10 ? '0' + seconds : seconds;
-
-    return `${hours}:${minutes}:${seconds} ${ampm}`;
-  };
-
+  useTitle();
   return (
-    <div className="home">
-      <section className="hero-section">
-        <div className="hero-content">
-          <h1 className="hero-title">Welcome</h1>
-          <p className="hero-description">
-            This site serves as a portfolio for all of my game development and web development projects.
-            It is a work in progress and I will continue to update both the quality of this website,
-            the way it is hosted, and I will add my new projects to the page. Go check out the projects page
-            and enjoy some of my currently featured projects!
+    <div className="page home">
+      <header className="intro">
+        <div>
+          <h1>Jonathan Savastano</h1>
+          <p className="lede">
+            Versatile programmer with a strong foundation in software development and a passion for
+            game design and web development. Eager to contribute technical prowess to diverse
+            projects, with a focus on creating immersive gaming and web experiences that blend
+            creativity with technical excellence.
           </p>
+          <Link to="/contact" className="btn primary">Get in touch</Link>
         </div>
-      </section>
+        <Clock />
+      </header>
 
-      <section className="profile-section">
-        <h2>Profile</h2>
-        <p>
-          Versatile programmer with a strong foundation in software
-          development and a passion for game design and Web Development. Eager to
-          contribute technical prowess to diverse projects, with a focus
-          on creating immersive gaming and web experiences that blend
-          creativity with technical excellence.
-        </p>
-      </section>
-
-      <section className="clock-section">
-        <h3>Digital Clock</h3>
-        <div className="digital-clock">{formatTime(time)}</div>
-      </section>
+      <div className="board">
+        {columns.map((col) => {
+          const cards = projects.filter((p) => p.column === col.id);
+          return (
+            <section key={col.id} className="board-column" aria-labelledby={`col-${col.id}`}>
+              <h2 id={`col-${col.id}`}>
+                {col.title} <span className="count">{cards.length}</span>
+              </h2>
+              <ul>
+                {cards.map((p) => (
+                  <li key={p.key}>
+                    <Link to={projectPath(p)} className="card">
+                      {p.thumb && <img src={p.thumb} alt="" loading="lazy" width="320" height="180" />}
+                      <span className="card-title">{p.title}</span>
+                      {p.tech.length > 0 && <span className="card-tech">{p.tech.join(', ')}</span>}
+                      <IssueKey project={p} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -1,35 +1,31 @@
+import { contact } from '../data/projects';
+import useTitle from '../useTitle';
 import './Contact.css';
 
+const rows = [
+  { label: 'Email', value: contact.email, href: `mailto:${contact.email}` },
+  { label: 'Phone', value: contact.phone, href: contact.phoneHref },
+  { label: 'GitHub', value: 'JonathanSavastano', href: contact.github, external: true },
+  { label: 'LinkedIn', value: 'jonathan-savastano', href: contact.linkedin, external: true },
+];
+
 function Contact() {
+  useTitle('Contact');
   return (
-    <div className="contact">
+    <div className="page">
       <h1>Contact</h1>
-
-      <div className="contact-grid">
-        <div className="contact-card">
-          <h2>Phone</h2>
-          <p>(801)503-1246</p>
-        </div>
-
-        <div className="contact-card">
-          <h2>Email</h2>
-          <p>jonathan.savastano1246@gmail.com</p>
-        </div>
-
-        <div className="contact-card">
-          <h2>GitHub</h2>
-          <a href="https://github.com/JonathanSavastano" target="_blank" rel="noopener noreferrer">
-            <img src="/githublogo.png" alt="GitHub" className="contact-logo" />
-          </a>
-        </div>
-
-        <div className="contact-card">
-          <h2>LinkedIn</h2>
-          <a href="https://www.linkedin.com/in/jonathan-savastano-8a79b32a7" target="_blank" rel="noopener noreferrer">
-            <img src="/linkedinlogo.png" alt="LinkedIn" className="contact-logo" />
-          </a>
-        </div>
-      </div>
+      <dl className="contact-list">
+        {rows.map((row) => (
+          <div key={row.label}>
+            <dt>{row.label}</dt>
+            <dd>
+              <a href={row.href} {...(row.external && { target: '_blank', rel: 'noopener noreferrer' })}>
+                {row.value}
+              </a>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

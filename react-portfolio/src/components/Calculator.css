@@ -1,63 +1,68 @@
 .calculator {
-  max-width: 350px;
-  margin: 0 auto;
+  max-width: 340px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
 
-.calculator input[type="text"] {
-  width: 100%;
-  padding: 1.5rem;
-  font-size: 1.8rem;
-  font-weight: bold;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 10px;
-  margin-bottom: 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
+.calculator output {
+  display: block;
+  min-height: 60px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  overflow-x: auto;
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 36px;
+  font-variant-numeric: tabular-nums;
   text-align: right;
+  white-space: nowrap;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
 }
 
 .calculator-buttons {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.75rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
 }
 
 .calculator-buttons button {
-  padding: 1.25rem;
-  font-size: 1.2rem;
-  font-weight: bold;
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
-  color: white;
+  min-height: 52px;
+  font-size: 1.125rem;
+  font-weight: 550;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
   cursor: pointer;
-  transition: all 0.3s ease;
 }
 
 .calculator-buttons button:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: scale(1.05);
+  background: var(--hover);
 }
 
 .calculator-buttons button:active {
-  transform: scale(0.95);
+  background: var(--selected);
 }
 
-.calculator-buttons button.span-2 {
-  grid-column: span 2;
+.calculator-buttons .clear {
+  grid-column: 1 / -1;
+  min-height: 42px;
+  font-size: 1rem;
 }
 
-@media (max-width: 768px) {
-  .calculator {
-    max-width: 100%;
-  }
+.calculator-buttons .op {
+  color: var(--accent);
+}
 
-  .calculator-buttons {
-    gap: 0.5rem;
-  }
+.calculator-buttons .equals {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
 
-  .calculator-buttons button {
-    padding: 1rem;
-    font-size: 1rem;
-  }
+.calculator-buttons .equals:hover {
+  background: var(--accent-hover);
 }

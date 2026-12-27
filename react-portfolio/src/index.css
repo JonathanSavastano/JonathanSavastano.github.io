@@ -1,3 +1,51 @@
+@import '@fontsource-variable/schibsted-grotesk';
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f1f4f2;
+  --card: #ffffff;
+  --text: #17211c;
+  --muted: #55625b;
+  --line: #d6ddd9;
+  --hover: #e6ebe8;
+  --selected: #d9eae1;
+  --accent: #17603f;
+  --accent-hover: #104a30;
+  --on-accent: #ffffff;
+  --web: #1c62b9;
+  --game: #b4480f;
+  --mark: #fbe08d;
+  --bar: #14402f;
+  --bar-field: #235642;
+  --bar-line: #6f9a86;
+  --bar-text: #f1f7f3;
+  --bar-muted: #bdd3c8;
+  --shadow: 0 8px 24px rgb(16 32 24 / 0.18);
+  --topbar: 56px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1b201e;
+  --surface: #232a27;
+  --card: #2d3531;
+  --text: #e4eae6;
+  --muted: #a3b0a9;
+  --line: #3b4540;
+  --hover: #303935;
+  --selected: #28473a;
+  --accent: #7fcba3;
+  --accent-hover: #9adbb8;
+  --on-accent: #10251b;
+  --web: #2a6cc0;
+  --game: #b4480f;
+  --mark: #6b5514;
+  --bar: #12382a;
+  --bar-field: #1e4a39;
+  --shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,14 +53,40 @@
 }
 
 body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
 }
 
-#root {
-  min-height: 100vh;
+ul {
+  list-style: none;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+mark {
+  background: var(--mark);
+  color: inherit;
+  border-radius: 2px;
 }

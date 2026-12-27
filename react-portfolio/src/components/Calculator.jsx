@@ -1,50 +1,44 @@
 import { useState } from 'react';
 import './Calculator.css';
 
+const keys = ['7', '8', '9', '/', '4', '5', '6', '*', '1', '2', '3', '-', '0', '.', '=', '+'];
+const labels = { '/': '÷', '*': '×', '-': '−' };
+const names = { '/': 'divide', '*': 'multiply', '-': 'subtract', '+': 'add', '=': 'equals', '.': 'point' };
+
 function Calculator() {
   const [result, setResult] = useState('');
 
-  const appendToResult = (char) => {
-    setResult(result + char);
-  };
-
-  const clearResult = () => {
-    setResult('');
-  };
-
-  const calculateResult = () => {
+  const press = (key) => {
+    if (key !== '=') {
+      setResult((result === 'Error' ? '' : result) + key);
+      return;
+    }
+    if (!result) return;
     try {
-      const calculatedResult = eval(result);
-      setResult(calculatedResult.toString());
-    } catch (error) {
+      // Safe to eval: the expression can only contain the keys above
+      const value = (0, eval)(result);
+      setResult(Number.isFinite(value) ? String(value) : 'Error');
+    } catch {
       setResult('Error');
     }
   };
 
   return (
     <div className="calculator">
-      <input type="text" id="result" value={result} readOnly />
+      <output aria-label="Result">{result || '0'}</output>
       <div className="calculator-buttons">
-        <button onClick={clearResult}>C</button>
-        <button onClick={() => appendToResult('7')}>7</button>
-        <button onClick={() => appendToResult('8')}>8</button>
-        <button onClick={() => appendToResult('9')}>9</button>
-        <button onClick={() => appendToResult('/')}>/</button>
-
-        <button onClick={() => appendToResult('4')}>4</button>
-        <button onClick={() => appendToResult('5')}>5</button>
-        <button onClick={() => appendToResult('6')}>6</button>
-        <button onClick={() => appendToResult('*')}>*</button>
-
-        <button onClick={() => appendToResult('1')}>1</button>
-        <button onClick={() => appendToResult('2')}>2</button>
-        <button onClick={() => appendToResult('3')}>3</button>
-        <button onClick={() => appendToResult('-')}>-</button>
-
-        <button onClick={() => appendToResult('0')} className="span-2">0</button>
-        <button onClick={() => appendToResult('.')}>.</button>
-        <button onClick={() => appendToResult('+')}>+</button>
-        <button onClick={calculateResult}>=</button>
+        <button type="button" className="clear" onClick={() => setResult('')}>Clear</button>
+        {keys.map((key) => (
+          <button
+            type="button"
+            key={key}
+            aria-label={names[key]}
+            className={key === '=' ? 'equals' : /\d|\./.test(key) ? undefined : 'op'}
+            onClick={() => press(key)}
+          >
+            {labels[key] ?? key}
+          </button>
+        ))}
       </div>
     </div>
   );

@@ -7,11 +7,13 @@ This is my portfolio website showcasing all of my game development and web devel
 - **React** - Modern UI framework
 - **Vite** - Fast build tool
 - **React Router** - Client-side routing
-- **CSS3** - Modern styling with glassmorphism effects
+- **CSS** - Custom properties drive the light and dark themes
 
 ## Features
 
-- Sleek modern design with gradient backgrounds and glassmorphism
+- Issue-tracker layout with sidebar navigation, a project board, and list/detail views
+- Site search (press `/` or `Ctrl+K`)
+- Light and dark mode
 - Fully responsive layout
 - Interactive calculator component
 - Digital clock
@@ -21,6 +23,9 @@ This is my portfolio website showcasing all of my game development and web devel
 ## Development
 
 The React source code is in the `react-portfolio/` directory.
+
+Projects are defined in `react-portfolio/src/data/projects.js`. Add an entry there and it
+appears on the home board, in its project list, and in search.
 
 To make changes:
 

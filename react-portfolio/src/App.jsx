@@ -1,48 +1,71 @@
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
-import WebDevProjects from './pages/WebDevProjects';
-import GameDevProjects from './pages/GameDevProjects';
+import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+import NotFound from './pages/NotFound';
+import Icon from './components/Icon';
+import Search from './components/Search';
+import Sidebar from './components/Sidebar';
+import ThemeToggle from './components/ThemeToggle';
 import './App.css';
 
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
+const isMobile = () => window.matchMedia('(max-width: 860px)').matches;
+
+function Shell() {
+  const [collapsed, setCollapsed] = useState(false); // desktop: sidebar tucked away
+  const [drawerOpen, setDrawerOpen] = useState(false); // mobile: sidebar slides over
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKey = (e) => e.key === 'Escape' && setDrawerOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [drawerOpen]);
+
+  const toggleSidebar = () => {
+    if (isMobile()) setDrawerOpen(!drawerOpen);
+    else setCollapsed(!collapsed);
+  };
 
   return (
+    <div className={`app${collapsed ? ' collapsed' : ''}${drawerOpen ? ' drawer-open' : ''}`}>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="topbar">
+        <button type="button" className="bar-button" onClick={toggleSidebar} aria-label="Toggle navigation" aria-controls="sidebar">
+          <Icon name="menu" />
+        </button>
+        <Link to="/" className="brand">
+          <img src="/favicon.svg" alt="" width="26" height="26" />
+          <span>Jonathan Savastano</span>
+        </Link>
+        <Search />
+        <ThemeToggle />
+      </header>
+      <Sidebar onNavigate={() => setDrawerOpen(false)} />
+      <div className="scrim" onClick={() => setDrawerOpen(false)} />
+      <main id="main" className="main" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/web-projects/:slug?" element={<Projects area="web" />} />
+          <Route path="/game-projects/:slug?" element={<Projects area="game" />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+    </div>
+  );
+}
+
+function App() {
+  return (
     <Router>
-      <div className="app">
-        <nav className="navbar">
-          <div className="nav-brand">Jonathan Savastano</div>
-          <button
-            className={`hamburger ${menuOpen ? 'active' : ''}`}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-          <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
-            <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
-            <Link to="/web-projects" onClick={() => setMenuOpen(false)}>Web Dev</Link>
-            <Link to="/game-projects" onClick={() => setMenuOpen(false)}>Game Dev</Link>
-            <Link to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
-          </div>
-        </nav>
-
-        <main className="main-content">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/web-projects" element={<WebDevProjects />} />
-            <Route path="/game-projects" element={<GameDevProjects />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </main>
-
-        <footer className="footer">
-          <p>&copy; 2026 Jonathan Savastano. All rights reserved.</p>
-        </footer>
-      </div>
+      <Shell />
     </Router>
   );
 }
